@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#103d30" />
+  <meta name="description" content="A beautiful, personal companion for your Quran reading journey." />
+  <title>Quran Journey — رحلة القرآن</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="dashboard">
+        <span class="brand-mark">۞</span>
+        <span><strong>Quran Journey</strong><small>رحلة القرآن</small></span>
+      </a>
+      <div class="side-label">YOUR JOURNEY</div>
+      <nav class="nav">
+        <button class="nav-link active" data-page="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-link" data-page="reader"><span>۞</span> Quran reader</button>
+        <button class="nav-link" data-page="juz"><span>۞</span> 30 Juz tracker</button>
+        <button class="nav-link" data-page="surahs"><span>☷</span> 114 Surahs</button>
+        <button class="nav-link" data-page="calendar"><span>▦</span> Reading calendar</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="quote-card">
+          <span class="quote-ornament">✦</span>
+          <p>“The best of you are those who learn the Quran and teach it.”</p>
+          <small>— Sahih al-Bukhari 5027</small>
+        </div>
+        <button class="nav-link" data-page="settings"><span>⚙</span> Settings</button>
+        <div class="sidebar-foot">A little every day. One step at a time.</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu icon-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>Quran Journey</span><b>/</b><strong id="pageCrumb">Dashboard</strong></div>
+        <div class="top-actions">
+          <span class="today-label" id="todayLabel"></span>
+          <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☾</button>
+          <div class="avatar">Q</div>
+        </div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow">AS-SALAMU ALAIKUM</div>
+            <h1>Your Quran journey<span class="gold-dot">.</span></h1>
+            <p class="muted">Make space for the words that bring peace to your day.</p>
+          </div>
+          <div class="hijri-pill"><span>✦</span> Your personal reading space</div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-pattern"></div>
+          <div class="hero-content">
+            <div class="eyebrow light">YOUR NEXT STEP</div>
+            <h2>Continue where<br/>you left off.</h2>
+            <p id="continueText">Your next page will appear here when you save your first reading session.</p>
+            <button class="btn btn-gold" data-goto="reader">Open your Quran reader <span>→</span></button>
+          </div>
+          <div class="hero-book" aria-hidden="true"><div class="book-cover"><span>۞</span><small>القرآن الكريم</small></div></div>
+          <div class="hero-bottom">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon green">▤</div><div class="stat-label">Pages completed</div><strong id="pagesStat">0 <small>/ 604</small></strong><div class="stat-foot">Unique pages recorded</div></article>
+          <article class="stat-card"><div class="stat-icon gold">۞</div><div class="stat-label">Juz completed</div><strong id="juzStat">0 <small>/ 30</small></strong><div class="stat-foot">Update in Juz tracker</div></article>
+          <article class="stat-card"><div class="stat-icon lilac">☷</div><div class="stat-label">Surahs completed</div><strong id="surahStat">0 <small>/ 114</small></strong><div class="stat-foot">Your Surah milestones</div></article>
+          <article class="stat-card"><div class="stat-icon peach">♧</div><div class="stat-label">Reading days</div><strong id="daysStat">0</strong><div class="stat-foot">Days with a saved session</div></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel progress-panel">
+            <div class="panel-heading"><div><div class="eyebrow">YOUR PROGRESS</div><h3>The bigger picture</h3></div><span class="subtle-tag">604-page edition</span></div>
+            <div class="progress-main"><div class="progress-ring" id="progressRing"><div><strong id="percentStat">0%</strong><small>completed</small></div></div><div class="progress-copy"><strong id="remainingText">604 pages to go</strong><p class="muted">Every page you read is a step forward. Your progress is saved on this device.</p><button class="text-btn" data-goto="reader">Add a reading session <span>→</span></button></div></div>
+          </article>
+          <article class="panel goal-panel">
+            <div class="panel-heading"><div><div class="eyebrow">TODAY'S INTENTION</div><h3>Daily reading goal</h3></div><span class="goal-spark">✦</span></div>
+            <div class="goal-number"><strong id="todayPages">0</strong><span id="goalTarget">/ 5 pages</span></div>
+            <div class="bar"><span id="goalBar"></span></div>
+            <div class="goal-bottom"><span id="goalMessage">Start with one page. Build from there.</span><button class="text-btn" data-goto="settings">Change goal</button></div>
+          </article>
+        </div>
+
+        <div class="lower-grid">
+          <article class="panel activity-panel">
+            <div class="panel-heading"><div><div class="eyebrow">SHOWING UP</div><h3>Recent reading activity</h3></div><button class="text-btn" data-goto="calendar">View calendar →</button></div>
+            <div class="mini-week" id="miniWeek"></div>
+          </article>
+          <article class="panel reminder-panel">
+            <div class="reminder-icon">☼</div><div><strong>A gentle reminder</strong><p class="muted">Consistency is built one sincere step at a time. There is no need to rush.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-reader">
+        <div class="page-title"><div class="eyebrow">READ · REFLECT · RETURN</div><h1>Your Mushaf space</h1><p class="muted">Read from your uploaded Quran edition, then save your reading progress.</p></div>
+        <article class="panel live-quran-panel">
+          <div class="live-reader-top">
+            <div><div class="eyebrow">THE COMPLETE QURAN · 114 SURAHS · 30 JUZ</div><h2>Read the Quran, your way</h2><p class="muted">Browse by Surah or Juz, with Arabic, Roman transliteration and English meaning verse by verse.</p></div>
+            <div class="reader-source-pill"><span class="live-dot"></span> Verified text source · AlQuran Cloud<br><a href="assets/quran-roman-urdu-hindi.pdf" target="_blank" rel="noopener">Open uploaded Roman Urdu/Hindi PDF ↗</a></div>
+          </div>
+          <div class="reader-favorites-bar" aria-label="Favourite Surahs">
+            <div><strong>♡ Favourite Surahs</strong><small>Quick access to the chapters you love</small></div>
+            <div id="readerFavoriteChips" class="favorite-chips"><span class="favorite-empty">No favourites yet — tap the heart on a Surah.</span></div>
+          </div>
+          <div class="reader-navigation">
+            <label>Reading mode<select id="quranMode"><option value="surah">Surah-wise</option><option value="juz">Juz / Para-wise</option></select></label>
+            <label id="surahPickerWrap">Choose Surah<select id="quranSurah"></select></label>
+            <label id="juzPickerWrap" hidden>Choose Juz / Para<select id="quranJuz"></select></label>
+            <button class="btn btn-primary" id="loadQuran" type="button">Open selection →</button>
+          </div>
+          <div class="reader-display-options">
+            <label class="reader-toggle"><input type="checkbox" id="showArabic" checked> Arabic</label>
+            <label class="reader-toggle"><input type="checkbox" id="showRoman" checked> Roman English</label>
+            <label class="reader-toggle"><input type="checkbox" id="showTranslation" checked> English translation</label>
+            <label class="reader-translation-select">Translation edition<select id="translationEdition" aria-label="Choose English translation"><option value="en.sahih">Saheeh International</option><option value="en.pickthall">Pickthall</option><option value="en.yusufali">Yusuf Ali</option><option value="en.asad">Muhammad Asad</option></select></label>
+            <label class="reader-toggle"><input type="checkbox" id="showVerseNumbers" checked> Ayah numbers</label>
+          </div>
+          <div class="reader-toolbar"><div><strong id="readerTitle">Surah Al-Fatihah</strong><small id="readerSubtitle">The Opening · 7 Ayahs</small></div><div class="reader-toolbar-actions"><button class="btn btn-secondary" id="readerFavoriteToggle" type="button" aria-pressed="false">♡ Add favourite</button><button class="btn btn-secondary" id="prevQuran" type="button">← Previous</button><button class="btn btn-secondary" id="nextQuran" type="button">Next →</button></div></div>
+          <div class="auto-reader-controls" aria-label="Automatic scrolling controls"><div class="auto-reader-label"><strong>Auto Reader</strong><small>Hands-free smooth scrolling</small></div><button class="btn btn-primary" id="autoScrollToggle" type="button">▶ Start</button><label>Speed <select id="autoScrollSpeed" aria-label="Auto reader speed"><option value="1" selected>1x</option><option value="2">2x</option><option value="3">3x</option><option value="4">4x</option><option value="5">5x</option><option value="6">6x</option><option value="7">7x</option><option value="8">8x</option></select></label><button class="btn btn-secondary" id="autoScrollTop" type="button">↑ Back to top</button><span id="autoScrollStatus" role="status">Paused</span></div>
+          <div id="quranLoading" class="quran-status" role="status">Loading Quran text…</div>
+          <div id="quranError" class="quran-error" role="alert" hidden></div>
+          <div id="quranVerses" class="quran-verses" aria-live="polite"></div>
+          <div class="reader-attribution"><span id="romanSourceStatus" role="status">English transliteration source is loading.</span> Arabic, transliteration and translation are loaded from verified Quran text editions. Surah and Juz editions are requested through their supported API routes. Text sections are cached on this device for repeat reading. Transliteration is never generated by guessing. Verify translations with a trusted scholar for interpretation.</div>
+        </article>
+        <div class="reader-layout">
+          <article class="panel form-panel">
+            <div class="panel-heading"><div><h3>Save a reading session</h3><p class="muted small">Record the pages you completed today.</p></div><span class="form-icon">✎</span></div>
+            <form id="readingForm">
+              <div class="field-row">
+                <label>Starting page<input type="number" id="startPage" min="1" max="604" required placeholder="e.g. 1"></label>
+                <label>Ending page<input type="number" id="endPage" min="1" max="604" required placeholder="e.g. 5"></label>
+              </div>
+              <div class="field-row">
+                <label>Reading date<input type="date" id="readingDate" required></label>
+                <label>Reading goal for today<select id="sessionGoal"><option value="keep">Use my saved goal</option><option value="none">No goal for this session</option></select></label>
+              </div>
+              <div class="field-row">
+                <label>Surah (optional)<input type="text" id="surahRef" placeholder="e.g. Al-Baqarah"></label>
+                <label>Ayah reached (optional)<input type="text" id="ayahRef" placeholder="e.g. 2:25"></label>
+              </div>
+              <label>Personal note (optional)<textarea id="readingNote" rows="3" placeholder="A thought or reflection you'd like to remember..."></textarea></label>
+              <div class="form-hint">This tracker records page ranges. For exact Ayah-level and automatic Juz mapping, a verified Mushaf metadata source must be connected.</div>
+              <button class="btn btn-primary full" type="submit">Save reading progress <span>→</span></button>
+              <p class="form-feedback" id="formFeedback" role="status"></p>
+            </form>
+          </article>
+          <aside class="panel next-panel">
+            <div class="eyebrow">YOUR NEXT READING</div><div class="next-number" id="nextPageLarge">1</div><div class="next-label">Suggested starting page</div>
+            <div class="thin-divider"></div>
+            <div class="next-detail"><span>Last saved position</span><strong id="lastPageText">Not started</strong></div>
+            <div class="next-detail"><span>Pages left in edition</span><strong id="leftPagesText">604</strong></div>
+            <div class="next-note">If you stopped partway through a page, enter the Ayah reference in your session note so you can find it again.</div>
+          </aside>
+        </div>
+        <article class="panel quran-viewer-panel">
+          <div class="quran-viewer-head"><div><h3>Your uploaded Roman Urdu / Hindi Mushaf</h3><p>Open a page from your supplied PDF edition (608 PDF pages).</p></div><div class="viewer-tools"><label for="mushafPage">PDF page</label><input type="number" id="mushafPage" min="1" max="608" value="1"><button class="btn btn-secondary" id="openMushafPage" type="button">Open page</button></div></div>
+          <iframe id="quranFrame" class="quran-frame" title="Uploaded Quran PDF" src="assets/quran-roman-urdu-hindi.pdf#page=1&view=FitH"></iframe>
+          <div class="viewer-note">If the PDF area is blank, place your uploaded <strong>quran-roman-urdu-hindi.pdf</strong> file inside this project's <strong>assets</strong> folder. The verse-by-verse reader above remains separate and uses verified Quran text editions.</div>
+        </article>
+        <article class="panel history-panel"><div class="panel-heading"><div><div class="eyebrow">YOUR RECORD</div><h3>Recent sessions</h3></div><button class="text-btn" id="clearHistoryBtn">Clear history</button></div><div id="sessionList" class="session-list"></div></article>
+      </section>
+
+      <section class="page" id="page-juz">
+        <div class="page-title"><div class="eyebrow">THIRTY PARTS</div><h1>Your Juz tracker</h1><p class="muted">Open any of the 30 Juz / Para and read its actual Ayahs in sequence, with Arabic and English editions.</p></div>
+        <div class="notice"><span>۞</span><div><strong>Read any Para directly</strong><p>Choose a Juz to open its verified Ayah sequence. You can still update your personal completion status here.</p></div></div>
+        <div class="juz-grid" id="juzGrid"></div>
+      </section>
+
+      <section class="page" id="page-surahs">
+        <div class="page-title"><div class="eyebrow">114 CHAPTERS</div><h1>Surah tracker</h1><p class="muted">Open any Surah and read its complete Arabic text, Roman transliteration when available, and English translation.</p></div>
+        <article class="panel surah-favorites-panel"><div class="panel-heading"><div><div class="eyebrow">YOUR QUICK LIST</div><h3>Favourite Surahs</h3><p class="muted small">Your selected Surahs stay here for quick reading.</p></div><span class="favorite-count" id="favoriteCount">0 saved</span></div><div id="surahFavorites" class="surah-favorites-list"><span class="favorite-empty">Tap the heart on any Surah to add it here.</span></div></article>
+        <div class="toolbar"><input type="search" id="surahSearch" placeholder="Search Surah..." /><select id="surahFilter"><option value="all">All Surahs</option><option value="completed">Completed</option><option value="progress">In progress</option><option value="not">Not started</option></select></div>
+        <div class="surah-grid" id="surahGrid"></div>
+      </section>
+
+      <section class="page" id="page-calendar">
+        <div class="page-title"><div class="eyebrow">YOUR CONSISTENCY</div><h1>Reading calendar</h1><p class="muted">A gentle view of the days you've spent with the Quran.</p></div>
+        <article class="panel calendar-panel"><div class="calendar-head"><button class="icon-btn" id="prevMonth">←</button><h3 id="monthTitle"></h3><button class="icon-btn" id="nextMonth">→</button></div><div class="calendar-grid" id="calendarGrid"></div><div class="calendar-legend"><span><i class="legend-dot read"></i> Reading recorded</span><span><i class="legend-dot goal"></i> Daily goal reached</span></div></article>
+        <article class="panel"><div class="panel-heading"><div><div class="eyebrow">THIS MONTH</div><h3>Monthly summary</h3></div></div><div class="month-summary" id="monthSummary"></div></article>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-title"><div class="eyebrow">MAKE IT YOURS</div><h1>Settings</h1><p class="muted">Choose the reading target and appearance that work for you.</p></div>
+        <div class="settings-layout">
+          <article class="panel settings-panel"><h3>Reading preferences</h3><form id="settingsForm">
+            <label>Daily page goal<select id="dailyGoal"><option value="1">1 page</option><option value="2">2 pages</option><option value="3">3 pages</option><option value="5">5 pages</option><option value="10">10 pages</option><option value="20">20 pages</option></select></label>
+            <label>Mushaf edition<select id="mushaf"><option value="madinah604">Madinah Mushaf — 604 pages</option></select></label>
+            <p class="form-hint">More editions can be added when verified page metadata is integrated.</p>
+            <button class="btn btn-primary" type="submit">Save preferences</button>
+          </form></article>
+          <article class="panel settings-panel"><h3>Your data</h3><p class="muted small">Your current progress is stored locally in this browser. It is not yet synced to an online account.</p><div class="settings-actions"><button class="btn btn-secondary" id="exportBtn">Export my data</button><label class="btn btn-secondary file-label">Import backup<input type="file" id="importFile" accept="application/json" hidden></label><button class="danger-btn" id="resetBtn">Reset all local data</button></div></article>
+        </div>
+      </section>
+
+      <footer class="footer">Quran Journey <span>•</span> Built for a more consistent reading habit <span>•</span> رحلة القرآن</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+  <script src="quran-reader.js"></script>
+</body>
+</html>
